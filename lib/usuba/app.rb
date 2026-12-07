@@ -22,7 +22,10 @@ module Usuba
     private
 
     def route(method, path, handler)
-      @routes[[method, path]] = handler
+      key = [method, path]
+      raise DuplicateRouteError, "#{method} #{path} is already registered" if @routes.key?(key)
+
+      @routes[key] = handler
     end
 
     def register_slice(slice)

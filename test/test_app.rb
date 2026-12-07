@@ -24,6 +24,14 @@ class TestApp < Minitest::Test
     assert_equal 404, request.post("/hello").status
   end
 
+  def test_raises_on_duplicate_route
+    error = assert_raises(Usuba::DuplicateRouteError) do
+      @app.get("/hello", ->(_env) { [200, {}, []] })
+    end
+
+    assert_includes error.message, "GET /hello"
+  end
+
   private
 
   def request = Rack::MockRequest.new(@app)
