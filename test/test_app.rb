@@ -5,7 +5,7 @@ require "rack/mock"
 
 class TestApp < Minitest::Test
   def setup
-    @app = Kerf::App.new
+    @app = Usuba::App.new
     @app.get("/hello", ->(_env) { [200, { "content-type" => "text/plain" }, ["Hello"]] })
   end
 

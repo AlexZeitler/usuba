@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-module Kerf
-  # Rack entry point for a Kerf application.
+module Usuba
+  # Rack entry point for a Usuba application.
   class App
     def initialize
       @routes = {}

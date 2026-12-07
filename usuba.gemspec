@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
-require_relative "lib/kerf/version"
+require_relative "lib/usuba/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "kerf"
-  spec.version = Kerf::VERSION
+  spec.name = "usuba"
+  spec.version = Usuba::VERSION
   spec.authors = ["Alexander Zeitler"]
   spec.email = ["alexander.zeitler@pdmlab.com"]
 
   spec.summary = "Vertical slice web framework built on Rails components and Rails Event Store"
-  spec.homepage = "https://github.com/AlexZeitler/kerf"
+  spec.homepage = "https://github.com/AlexZeitler/usuba"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.4.0"
 
@@ -32,6 +32,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "rack", "~> 3.0"
+  spec.add_dependency "zeitwerk", "~> 2.6"
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://bundler.io/guides/creating_gem.html
