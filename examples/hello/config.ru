@@ -2,4 +2,7 @@
 
 require "kerf"
 
-run Kerf::App.new
+app = Kerf::App.new
+app.get("/", ->(_env) { [200, { "content-type" => "text/plain" }, ["Hello from Kerf"]] })
+
+run app
