@@ -2,7 +2,4 @@
 
 require "usuba"
 
-app = Usuba::App.new
-app.get("/", ->(_env) { [200, { "content-type" => "text/plain" }, ["Hello from Usuba"]] })
-
-run app
+run Usuba::App.new(slices: File.join(__dir__, "contexts"))
