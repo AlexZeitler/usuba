@@ -4,10 +4,12 @@ module Sales
   module CreateQuote
     # Shows the form for a new quote.
     class Endpoint
+      include Usuba::Rendering
+
       def self.route = ["GET", "/quotes/new"]
 
       def call(_env)
-        [200, { "content-type" => "text/plain" }, ["New quote"]]
+        render(title: "New quote")
       end
     end
   end

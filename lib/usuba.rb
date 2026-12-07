@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "usuba/version"
+require_relative "usuba/rendering"
 require_relative "usuba/app"
 
 module Usuba
