@@ -20,8 +20,8 @@ class TestApp < Minitest::Test
     assert_equal 404, request.get("/unknown").status
   end
 
-  def test_returns_404_for_wrong_method
-    assert_equal 404, request.post("/hello").status
+  def test_returns_405_for_wrong_method
+    assert_equal 405, request.post("/hello").status
   end
 
   def test_raises_on_duplicate_route

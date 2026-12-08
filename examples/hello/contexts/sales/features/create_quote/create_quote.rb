@@ -6,9 +6,7 @@ module Sales
     class Endpoint
       include Usuba::Rendering
 
-      def self.route = ["GET", "/quotes/new"]
-
-      def call(_env)
+      def get(_env)
         render(title: "New quote")
       end
     end
