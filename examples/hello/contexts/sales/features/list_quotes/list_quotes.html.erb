@@ -2,7 +2,7 @@
 
 <ul>
   <% quotes.each do |quote| %>
-    <li><%= ERB::Util.h(quote.customer) %>:
+    <li><%= quote.customer %>:
       <%= quote.amount.to_s("F") %></li>
   <% end %>
 </ul>

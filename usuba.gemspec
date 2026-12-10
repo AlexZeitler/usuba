@@ -33,6 +33,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "activesupport", "~> 8.0"
   spec.add_dependency "dry-struct", "~> 1.8"
+  spec.add_dependency "erubi", "~> 1.12"
   spec.add_dependency "rack", "~> 3.0"
   spec.add_dependency "ruby_event_store", "~> 3.3"
   spec.add_dependency "zeitwerk", "~> 2.6"

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "rack"
 require_relative "usuba/version"
 require_relative "usuba/types"
 require_relative "usuba/event"
