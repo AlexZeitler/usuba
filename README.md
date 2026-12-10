@@ -1,12 +1,9 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-    <img src="assets/logo-light.svg" alt="Usuba" width="240">
-  </picture>
+  <img src="assets/logo.svg" alt="Usuba" width="240">
 </p>
 
 <h1 align="center">Usuba</h1>
+
 Usuba is a vertical slice web framework for Ruby. It is built on Rails components and
 [Rails Event Store](https://railseventstore.org) and maps directly to
 [Event Modeling](https://eventmodeling.org): every feature is a slice that holds its
