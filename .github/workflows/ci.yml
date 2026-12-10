@@ -28,3 +28,40 @@ jobs:
           bundler-cache: true
       - name: Run the default task
         run: bundle exec rake
+
+  postgres:
+    runs-on: ubuntu-latest
+    name: Ruby 4.0 + Postgres
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: usuba
+          POSTGRES_PASSWORD: usuba
+          POSTGRES_DB: usuba_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      BUNDLE_WITH: postgres
+      DATABASE_URL: postgres://usuba:usuba@localhost:5432/usuba_test
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install libpq
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Run tests against Postgres
+        run: bundle exec rake test

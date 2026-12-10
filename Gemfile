@@ -13,3 +13,7 @@ gem "minitest", "~> 5.16"
 gem "rubocop", "~> 1.21"
 
 gem "sqlite3", "~> 2.10"
+
+group :postgres, optional: true do
+  gem "pg"
+end
