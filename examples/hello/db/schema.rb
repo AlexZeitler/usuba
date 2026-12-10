@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_233000) do
   create_table "event_store_events", force: :cascade do |t|
     t.string "event_id", limit: 36, null: false
     t.string "event_type", null: false
@@ -35,6 +35,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_230000) do
     t.index ["stream", "event_id"], name: "index_event_store_events_in_streams_on_stream_and_event_id", unique: true
     t.index ["stream", "id"], name: "index_event_store_events_in_streams_on_stream_and_id"
     t.index ["stream", "position"], name: "index_event_store_events_in_streams_on_stream_and_position", unique: true
+  end
+
+  create_table "sales_quote_confirmation_todos", force: :cascade do |t|
+    t.string "quote_id", null: false
+    t.string "customer", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["quote_id"], name: "index_sales_quote_confirmation_todos_on_quote_id", unique: true
   end
 
   create_table "sales_quotes", force: :cascade do |t|
