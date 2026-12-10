@@ -35,11 +35,24 @@ module Usuba
     end
 
     def register_slice(slice)
+      register_endpoint(slice) if slice.const_defined?(:Endpoint, false)
+      register_projection(slice) if slice.const_defined?(:Projection, false)
+    end
+
+    def register_endpoint(slice)
       endpoint = slice::Endpoint.new
       path = path_for(slice)
       ACTIONS.each do |action|
         route(action.upcase, path, inject(endpoint.method(action))) if endpoint.respond_to?(action)
       end
+    end
+
+    def register_projection(slice)
+      projection = slice::Projection
+      event_store = @dependencies.fetch(:event_store) do
+        raise MissingDependencyError, "#{projection} requires event_store"
+      end
+      event_store.subscribe(inject(projection.new.method(:call)), to: projection.subscribes_to)
     end
 
     def inject(action)
@@ -48,7 +61,7 @@ module Usuba
       raise MissingDependencyError, "#{action.owner}##{action.name} requires #{missing.join(", ")}" if missing.any?
 
       injected = @dependencies.slice(*names)
-      ->(env) { action.call(env, **injected) }
+      ->(input) { action.call(input, **injected) }
     end
 
     def path_for(slice)
