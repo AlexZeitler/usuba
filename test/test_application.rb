@@ -32,6 +32,26 @@ class TestApplication < Minitest::Test
     assert_equal ":memory:", ActiveRecord::Base.connection_db_config.database
   end
 
+  def test_exposes_database_url_for_tasks
+    url = with_env("DATABASE_URL" => nil, "RACK_ENV" => "test") { Usuba::Application.new(root: ROOT).database_url }
+
+    assert_equal "sqlite3:#{File.join(ROOT, "db", "test.sqlite3")}", url
+  end
+
+  def test_stores_event_data_as_binary_in_sqlite
+    data_type = with_env("DATABASE_URL" => nil) { Usuba::Application.new(root: ROOT).event_data_type }
+
+    assert_equal "binary", data_type
+  end
+
+  def test_stores_event_data_as_jsonb_in_postgres
+    data_type = with_env("DATABASE_URL" => "postgres://localhost/usuba") do
+      Usuba::Application.new(root: ROOT).event_data_type
+    end
+
+    assert_equal "jsonb", data_type
+  end
+
   private
 
   def in_memory_event_store

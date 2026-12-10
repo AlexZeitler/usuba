@@ -7,6 +7,10 @@ require "ruby_event_store/active_record"
 module Usuba
   # Builds a Usuba app from its root directory by convention.
   class Application
+    EVENT_DATA_TYPES = { "postgres" => "jsonb", "postgresql" => "jsonb", "sqlite3" => "binary" }.freeze
+
+    attr_reader :root, :env
+
     def initialize(root:, env: ENV.fetch("RACK_ENV", "development"))
       @root = root
       @env = env
@@ -16,6 +20,14 @@ module Usuba
       load_translations
       dependencies[:event_store] ||= default_event_store
       App.new(slices: File.join(@root, "contexts"), **dependencies)
+    end
+
+    def database_url
+      ENV.fetch("DATABASE_URL") { "sqlite3:#{File.join(@root, "db", "#{@env}.sqlite3")}" }
+    end
+
+    def event_data_type
+      EVENT_DATA_TYPES.fetch(database_url[/\A[^:]+/], "json")
     end
 
     private
@@ -29,10 +41,6 @@ module Usuba
       RubyEventStore::Client.new(
         repository: RubyEventStore::ActiveRecord::EventRepository.new(serializer: JSON)
       )
-    end
-
-    def database_url
-      ENV.fetch("DATABASE_URL") { "sqlite3:#{File.join(@root, "db", "#{@env}.sqlite3")}" }
     end
   end
 end
