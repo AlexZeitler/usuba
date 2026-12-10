@@ -1,0 +1,10 @@
+<h1><%= title %></h1>
+
+<ul>
+  <% quotes.each do |quote| %>
+    <li><%= ERB::Util.h(quote.customer) %>:
+      <%= quote.amount.to_s("F") %></li>
+  <% end %>
+</ul>
+
+<a href="/sales/create-quote">New quote</a>

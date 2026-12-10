@@ -39,9 +39,8 @@ module Sales
 
       def post(env, event_store:)
         params = Rack::Request.new(env).POST.merge("quote_id" => SecureRandom.uuid)
-        command = Command.new(params)
-        Handler.new.call(command, event_store:)
-        [200, { "content-type" => "text/plain" }, ["Quote #{command.quote_id} created"]]
+        Handler.new.call(Command.new(params), event_store:)
+        [303, { "location" => "/sales/list-quotes" }, []]
       end
     end
   end
