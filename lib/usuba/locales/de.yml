@@ -1,0 +1,15 @@
+de:
+  usuba:
+    errors:
+      missing: "fehlt"
+      invalid: "ist ungültig"
+      coercion: "ist ungültig"
+      filled: "muss ausgefüllt sein"
+      gt: "muss größer als %{num} sein"
+      gteq: "muss größer oder gleich %{num} sein"
+      lt: "muss kleiner als %{num} sein"
+      lteq: "muss kleiner oder gleich %{num} sein"
+      min_size: "muss mindestens %{num} Zeichen lang sein"
+      max_size: "darf höchstens %{num} Zeichen lang sein"
+      format: "hat ein ungültiges Format"
+      included_in: "muss einer der folgenden Werte sein: %{list}"

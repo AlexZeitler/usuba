@@ -2,6 +2,7 @@
 
 require "dry/struct"
 require_relative "types"
+require_relative "messages"
 
 module Usuba
   # Base class for commands whose input is described by a dry-struct schema.
@@ -24,11 +25,11 @@ module Usuba
     end
 
     def self.error_for(key, values)
-      return "is missing" if key.required? && !values.key?(key.name)
+      return Messages.translate(self, key.name, :missing) if key.required? && !values.key?(key.name)
       return unless values.key?(key.name)
 
       result = key.type.try(values[key.name])
-      result.error.message if result.failure?
+      Messages.translate(self, key.name, result.error) if result.failure?
     end
     private_class_method :error_for
   end

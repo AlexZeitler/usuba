@@ -5,7 +5,11 @@ require "test_helper"
 module CommandFixtures
   class CreateQuote < Usuba::Command
     attribute :customer, Usuba::Types::String.constrained(filled: true)
-    attribute :amount, Usuba::Types::Coercible::Decimal
+    attribute :amount, Usuba::Types::Coercible::Decimal.constrained(gt: 0)
+  end
+
+  class CreateOrder < Usuba::Command
+    attribute :customer, Usuba::Types::String.constrained(filled: true)
   end
 end
 
@@ -43,15 +47,43 @@ class TestCommand < Minitest::Test
     assert_equal %i[customer amount], result.errors.keys
   end
 
+  def test_validate_keeps_submitted_values
+    result = CreateQuote.validate("customer" => "", "amount" => "abc", "admin" => "true")
+
+    assert_equal({ customer: "", amount: "abc" }, result.values)
+  end
+
+  def test_validate_translates_errors
+    result = CreateQuote.validate("customer" => "", "amount" => "abc")
+
+    assert_equal "must be filled", result.errors[:customer]
+    assert_equal "is invalid", result.errors[:amount]
+  end
+
   def test_validate_reports_missing_attributes
     result = CreateQuote.validate("customer" => "Anthropic")
 
     assert_equal "is missing", result.errors[:amount]
   end
 
-  def test_validate_keeps_submitted_values
-    result = CreateQuote.validate("customer" => "", "amount" => "abc", "admin" => "true")
+  def test_validate_interpolates_predicate_arguments
+    result = CreateQuote.validate("customer" => "Anthropic", "amount" => "0")
 
-    assert_equal({ customer: "", amount: "abc" }, result.values)
+    assert_equal "must be greater than 0", result.errors[:amount]
+  end
+
+  def test_validate_translates_errors_to_german
+    result = I18n.with_locale(:de) { CreateQuote.validate("customer" => "") }
+
+    assert_equal "muss ausgefüllt sein", result.errors[:customer]
+    assert_equal "fehlt", result.errors[:amount]
+  end
+
+  def test_validate_prefers_command_specific_message
+    I18n.backend.store_translations(
+      :en, usuba: { commands: { "command_fixtures/create_order": { customer: { filled: "Please enter a customer" } } } }
+    )
+
+    assert_equal "Please enter a customer", CreateOrder.validate("customer" => "").errors[:customer]
   end
 end
