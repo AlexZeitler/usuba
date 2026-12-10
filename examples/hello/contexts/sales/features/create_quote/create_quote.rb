@@ -7,8 +7,8 @@ module Sales
     # Input for creating a quote.
     class Command < Usuba::Command
       attribute :quote_id, Usuba::Types::String
-      attribute :customer, Usuba::Types::String
-      attribute :amount, Usuba::Types::Coercible::Decimal
+      attribute :customer, Usuba::Types::String.constrained(filled: true)
+      attribute :amount, Usuba::Types::Coercible::Decimal.constrained(gt: 0)
     end
 
     # Recorded when a quote has been created.
@@ -34,13 +34,21 @@ module Sales
       include Usuba::Rendering
 
       def get(_env)
-        render(title: "New quote")
+        form
       end
 
       def post(env, event_store:)
-        params = Rack::Request.new(env).POST.merge("quote_id" => SecureRandom.uuid)
-        Handler.new.call(Command.new(params), event_store:)
+        result = Command.validate(Rack::Request.new(env).POST.merge("quote_id" => SecureRandom.uuid))
+        return form(status: 422, errors: result.errors, values: result.values) if result.failure?
+
+        Handler.new.call(result.command, event_store:)
         [303, { "location" => "/sales/list-quotes" }, []]
+      end
+
+      private
+
+      def form(status: 200, errors: {}, values: {})
+        render(status:, title: "New quote", errors:, values:)
       end
     end
   end
