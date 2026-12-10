@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "minitest/test_task"
-require "ruby_event_store/active_record/rake_task"
+require "usuba/tasks"
 
 Minitest::TestTask.create do |task|
   task.test_globs = ["contexts/**/*_test.rb"]
