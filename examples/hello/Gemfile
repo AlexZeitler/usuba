@@ -2,10 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "activerecord"
 gem "puma"
 gem "rackup"
-gem "ruby_event_store-active_record"
 gem "sqlite3"
 gem "usuba", path: "../.."
 
