@@ -1,0 +1,6 @@
+de:
+  usuba:
+    commands:
+      sales/create_quote/command:
+        customer:
+          filled: "Bitte einen Kunden angeben"

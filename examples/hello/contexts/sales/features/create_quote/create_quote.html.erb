@@ -1,17 +1,19 @@
 <h1><%= title %></h1>
 
 <form method="post" action="/sales/create-quote">
-  <label>
-    Customer
-    <input name="customer" value="<%= values[:customer] %>">
-  </label>
-  <% if errors[:customer] %><p class="error"><%= errors[:customer] %></p><% end %>
+  <div class="field">
+    <label for="customer">Customer</label>
+    <input id="customer" name="customer" value="<%= values[:customer] %>"
+    <% if errors[:customer] %>aria-invalid="true" aria-describedby="customer-error"<% end %>>
+    <% if errors[:customer] %><p id="customer-error" class="error"><%= errors[:customer] %></p><% end %>
+  </div>
 
-  <label>
-    Amount
-    <input name="amount" type="number" step="0.01" value="<%= values[:amount] %>">
-  </label>
-  <% if errors[:amount] %><p class="error"><%= errors[:amount] %></p><% end %>
+  <div class="field">
+    <label for="amount">Amount</label>
+    <input id="amount" name="amount" type="number" step="0.01" value="<%= values[:amount] %>"
+    <% if errors[:amount] %>aria-invalid="true" aria-describedby="amount-error"<% end %>>
+    <% if errors[:amount] %><p id="amount-error" class="error"><%= errors[:amount] %></p><% end %>
+  </div>
 
   <button>Create quote</button>
 </form>
