@@ -6,7 +6,7 @@ module Usuba
   # Renders the ERB template next to the slice file, escaping output by default.
   module Rendering
     def render(status: 200, **locals)
-      [status, { "content-type" => "text/html" }, [evaluate(template_path, locals)]]
+      [status, { "content-type" => "text/html; charset=utf-8" }, [evaluate(template_path, locals)]]
     end
 
     private
