@@ -1,0 +1,4 @@
+en:
+  ops:
+    health_check:
+      ok: "All systems go"
