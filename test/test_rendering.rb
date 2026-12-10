@@ -18,6 +18,13 @@ class TestRendering < Minitest::Test
     assert_includes body, "<b>raw</b>"
   end
 
+  def test_renders_with_custom_status
+    response = client.post("/escaping")
+
+    assert_equal 422, response.status
+    assert_includes response.body, "<p>invalid</p>"
+  end
+
   private
 
   def client = Rack::MockRequest.new(Usuba::App.new(slices: SLICES))
