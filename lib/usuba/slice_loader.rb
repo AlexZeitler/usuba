@@ -25,6 +25,7 @@ module Usuba
     def self.build_loader(dir)
       Zeitwerk::Loader.new.tap do |loader|
         loader.push_dir(dir)
+        loader.ignore("#{dir}/**/*_test.rb")
         loader.collapse("#{dir}/*/features")
         loader.collapse("#{dir}/*/features/*")
       end
