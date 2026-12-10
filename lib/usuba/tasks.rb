@@ -12,6 +12,13 @@ namespace :usuba do
     ENV["MIGRATION_PATH"] ||= File.join(application.root, "db", "migrate")
     FileUtils.mkdir_p(ENV.fetch("MIGRATION_PATH"))
   end
+
+  namespace :projections do
+    desc "Reset all projections and replay their events"
+    task rebuild: :environment do
+      Usuba::Application.new(root: Rake.application.original_dir).build.rebuild_projections
+    end
+  end
 end
 
 Rake::Task.tasks.select { |task| task.name.start_with?("db:migrations:") }.each do |task|

@@ -9,6 +9,10 @@ module Tally
 
     def self.seen = (@seen ||= [])
 
+    def reset
+      self.class.seen.clear
+    end
+
     def call(event)
       self.class.seen << event.event_id
     end

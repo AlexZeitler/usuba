@@ -9,6 +9,7 @@ module Usuba
 
     def initialize(slices: nil, **dependencies)
       @routes = {}
+      @projections = []
       @dependencies = dependencies
       SliceLoader.load(slices).each { |slice| register_slice(slice) } if slices
     end
@@ -25,7 +26,18 @@ module Usuba
       handler ? handler.call(env) : method_not_allowed
     end
 
+    def rebuild_projections
+      @projections.each do |projection, handler|
+        projection.reset
+        event_store.read.of_type(projection.class.subscribes_to).each { |event| handler.call(event) }
+      end
+    end
+
     private
+
+    def event_store
+      @dependencies.fetch(:event_store) { raise MissingDependencyError, "projections require event_store" }
+    end
 
     def route(method, path, handler)
       actions = (@routes[path] ||= {})
@@ -48,11 +60,10 @@ module Usuba
     end
 
     def register_projection(slice)
-      projection = slice::Projection
-      event_store = @dependencies.fetch(:event_store) do
-        raise MissingDependencyError, "#{projection} requires event_store"
-      end
-      event_store.subscribe(inject(projection.new.method(:call)), to: projection.subscribes_to)
+      projection = slice::Projection.new
+      handler = inject(projection.method(:call))
+      event_store.subscribe(handler, to: slice::Projection.subscribes_to)
+      @projections << [projection, handler]
     end
 
     def inject(action)
