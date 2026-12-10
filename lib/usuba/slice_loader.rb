@@ -5,7 +5,7 @@ require "zeitwerk"
 module Usuba
   # Loads slices from a directory with Zeitwerk, once per directory.
   module SliceLoader
-    PARTS = %i[Endpoint Projection].freeze
+    PARTS = %i[Endpoint Projection Processor].freeze
 
     @slices = {}
 

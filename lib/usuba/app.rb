@@ -10,6 +10,7 @@ module Usuba
     def initialize(slices: nil, **dependencies)
       @routes = {}
       @projections = []
+      @processors = []
       @dependencies = dependencies
       SliceLoader.load(slices).each { |slice| register_slice(slice) } if slices
     end
@@ -33,6 +34,16 @@ module Usuba
       end
     end
 
+    def run_processors
+      @processors.each do |processor, handler|
+        processor.todos.each do |todo|
+          handler.call(todo)
+        rescue StandardError => e
+          warn "#{processor.class}: #{e.message}"
+        end
+      end
+    end
+
     private
 
     def event_store
@@ -49,6 +60,7 @@ module Usuba
     def register_slice(slice)
       register_endpoint(slice) if slice.const_defined?(:Endpoint, false)
       register_projection(slice) if slice.const_defined?(:Projection, false)
+      register_processor(slice) if slice.const_defined?(:Processor, false)
     end
 
     def register_endpoint(slice)
@@ -64,6 +76,11 @@ module Usuba
       handler = inject(projection.method(:call))
       event_store.subscribe(handler, to: slice::Projection.subscribes_to)
       @projections << [projection, handler]
+    end
+
+    def register_processor(slice)
+      processor = slice::Processor.new
+      @processors << [processor, inject(processor.method(:call))]
     end
 
     def inject(action)
