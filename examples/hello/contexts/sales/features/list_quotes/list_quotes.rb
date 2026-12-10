@@ -3,17 +3,29 @@
 module Sales
   module ListQuotes
     # One row of the quote list.
-    Quote = Data.define(:quote_id, :customer, :amount)
+    class Quote < ActiveRecord::Base
+      self.table_name = "sales_quotes"
+    end
+
+    # Keeps the quote list up to date.
+    class Projection
+      def self.subscribes_to = [CreateQuote::QuoteCreated]
+
+      def reset
+        Quote.delete_all
+      end
+
+      def call(event)
+        Quote.create!(quote_id: event.quote_id, customer: event.customer, amount: event.amount)
+      end
+    end
 
     # Shows all quotes.
     class Endpoint
       include Usuba::Rendering
 
-      def get(_env, event_store:)
-        quotes = event_store.read.of_type(CreateQuote::QuoteCreated).to_a.map do |event|
-          Quote.new(quote_id: event.quote_id, customer: event.customer, amount: event.amount)
-        end
-        render(title: "Quotes", quotes:)
+      def get(_env)
+        render(title: "Quotes", quotes: Quote.order(:created_at))
       end
     end
   end
