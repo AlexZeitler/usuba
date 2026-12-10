@@ -18,8 +18,12 @@ module Usuba
 
     def build(**dependencies)
       load_translations
-      dependencies[:event_store] ||= default_event_store
+      dependencies[:event_store] ||= event_store
       App.new(slices: File.join(@root, "contexts"), **dependencies)
+    end
+
+    def event_store
+      @event_store ||= build_event_store
     end
 
     def database_url
@@ -36,11 +40,15 @@ module Usuba
       I18n.load_path |= Dir[File.join(@root, "config", "locales", "*.yml")]
     end
 
-    def default_event_store
+    def build_event_store
       ActiveRecord::Base.establish_connection(database_url)
       RubyEventStore::Client.new(
-        repository: RubyEventStore::ActiveRecord::EventRepository.new(serializer: JSON)
+        repository: RubyEventStore::ActiveRecord::EventRepository.new(serializer: event_serializer)
       )
+    end
+
+    def event_serializer
+      event_data_type == "binary" ? JSON : RubyEventStore::NULL
     end
   end
 end
