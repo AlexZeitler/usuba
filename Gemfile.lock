@@ -2,16 +2,24 @@ PATH
   remote: .
   specs:
     usuba (0.1.0.alpha2)
+      activerecord (~> 8.0)
       activesupport (~> 8.0)
       dry-struct (~> 1.8)
       erubi (~> 1.12)
       rack (~> 3.0)
       ruby_event_store (~> 3.3)
+      ruby_event_store-active_record (~> 3.3)
       zeitwerk (~> 2.6)
 
 GEM
   remote: https://rubygems.org/
   specs:
+    activemodel (8.1.4.1)
+      activesupport (= 8.1.4.1)
+    activerecord (8.1.4.1)
+      activemodel (= 8.1.4.1)
+      activesupport (= 8.1.4.1)
+      timeout (>= 0.4.0)
     activesupport (8.1.4.1)
       base64
       bigdecimal
@@ -110,7 +118,12 @@ GEM
     ruby-progressbar (1.13.0)
     ruby_event_store (3.3.0)
       concurrent-ruby (~> 1.0, >= 1.1.6)
+    ruby_event_store-active_record (3.3.0)
+      activerecord (>= 6.0)
+      ruby_event_store (= 3.3.0)
     securerandom (0.4.1)
+    sqlite3 (2.10.2-x86_64-linux-gnu)
+    timeout (0.6.1)
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
@@ -121,7 +134,6 @@ GEM
     zeitwerk (2.8.3)
 
 PLATFORMS
-  ruby
   x86_64-linux
 
 DEPENDENCIES
@@ -129,9 +141,12 @@ DEPENDENCIES
   minitest (~> 5.16)
   rake (~> 13.0)
   rubocop (~> 1.21)
+  sqlite3 (~> 2.10)
   usuba!
 
 CHECKSUMS
+  activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
+  activerecord (8.1.4.1) sha256=bd65599ca0b5d210937f835d42c7aff69d271741c75aab022730be6cbce67e87
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
@@ -172,7 +187,10 @@ CHECKSUMS
   rubocop-ast (1.50.0) sha256=b9ca88300da0803ee222ad20cdb30494c0a784eed06fdc35d254b06d662788db
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   ruby_event_store (3.3.0) sha256=a3ca5d34c1029f18742147218e5e1a9a8230fe56cdc8309d230a9c65ce9a67bf
+  ruby_event_store-active_record (3.3.0) sha256=74375cee13765c900da8b32a4dbac700de74363049c70a13e383dc349230880a
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
+  sqlite3 (2.10.2-x86_64-linux-gnu) sha256=ca92731ab464df9cae503fa1a439a549e2724f6953c8c05a7769b59366e38f15
+  timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b
   unicode-display_width (3.2.0) sha256=0cdd96b5681a5949cdbc2c55e7b420facae74c4aaf9a9815eee1087cb1853c42
