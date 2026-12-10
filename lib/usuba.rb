@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require_relative "usuba/version"
+require_relative "usuba/types"
+require_relative "usuba/event"
 require_relative "usuba/rendering"
 require_relative "usuba/app"
 
