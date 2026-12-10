@@ -7,4 +7,5 @@ require_relative "usuba/app"
 module Usuba
   class Error < StandardError; end
   class DuplicateRouteError < Error; end
+  class MissingDependencyError < Error; end
 end

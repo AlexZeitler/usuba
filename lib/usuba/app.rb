@@ -7,8 +7,9 @@ module Usuba
   class App
     ACTIONS = %w[get post put patch delete].freeze
 
-    def initialize(slices: nil)
+    def initialize(slices: nil, **dependencies)
       @routes = {}
+      @dependencies = dependencies
       SliceLoader.load(slices).each { |slice| register_slice(slice) } if slices
     end
 
@@ -37,8 +38,17 @@ module Usuba
       endpoint = slice::Endpoint.new
       path = path_for(slice)
       ACTIONS.each do |action|
-        route(action.upcase, path, endpoint.method(action)) if endpoint.respond_to?(action)
+        route(action.upcase, path, inject(endpoint.method(action))) if endpoint.respond_to?(action)
       end
+    end
+
+    def inject(action)
+      names = action.parameters.filter_map { |type, name| name if type == :keyreq }
+      missing = names - @dependencies.keys
+      raise MissingDependencyError, "#{action.owner}##{action.name} requires #{missing.join(", ")}" if missing.any?
+
+      injected = @dependencies.slice(*names)
+      ->(env) { action.call(env, **injected) }
     end
 
     def path_for(slice)
