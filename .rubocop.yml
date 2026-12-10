@@ -19,3 +19,7 @@ Style/StringLiteralsInInterpolation:
 Style/Documentation:
   Exclude:
     - "**/*_test.rb"
+
+Metrics/BlockLength:
+  Exclude:
+    - "lib/usuba/tasks.rb"

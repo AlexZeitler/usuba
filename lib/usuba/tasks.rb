@@ -19,6 +19,23 @@ namespace :usuba do
       Usuba::Application.new(root: Rake.application.original_dir).build.rebuild_projections
     end
   end
+
+  namespace :processors do
+    desc "Run all processors once"
+    task run: :environment do
+      Usuba::Application.new(root: Rake.application.original_dir).build.run_processors
+    end
+
+    desc "Run all processors continuously (INTERVAL seconds, default 5)"
+    task work: :environment do
+      app = Usuba::Application.new(root: Rake.application.original_dir).build
+      interval = Float(ENV.fetch("INTERVAL", "5"))
+      loop do
+        app.run_processors
+        sleep interval
+      end
+    end
+  end
 end
 
 Rake::Task.tasks.select { |task| task.name.start_with?("db:migrations:") }.each do |task|
