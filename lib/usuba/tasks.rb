@@ -26,7 +26,7 @@ task environment: "usuba:configure" do
   database_tasks.env = application.env
   database_tasks.root = application.root
   database_tasks.db_dir = File.join(application.root, "db")
-  database_tasks.migrations_paths = [File.join(application.root, "db", "migrate")]
+  database_tasks.migrations_paths = application.migrations_paths
   ActiveRecord::Base.establish_connection(application.env.to_sym)
 end
 

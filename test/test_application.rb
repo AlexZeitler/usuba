@@ -52,6 +52,15 @@ class TestApplication < Minitest::Test
     assert_equal "jsonb", data_type
   end
 
+  def test_collects_migrations_from_db_and_slices
+    paths = Usuba::Application.new(root: ROOT).migrations_paths
+
+    assert_equal [
+      File.join(ROOT, "db", "migrate"),
+      File.join(ROOT, "contexts", "ops", "features", "health_check", "migrate")
+    ], paths
+  end
+
   private
 
   def in_memory_event_store

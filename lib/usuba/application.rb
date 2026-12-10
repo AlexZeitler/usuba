@@ -34,6 +34,10 @@ module Usuba
       EVENT_DATA_TYPES.fetch(database_url[/\A[^:]+/], "json")
     end
 
+    def migrations_paths
+      [File.join(@root, "db", "migrate"), *Dir[File.join(@root, "contexts", "**", "migrate")]]
+    end
+
     private
 
     def load_translations
