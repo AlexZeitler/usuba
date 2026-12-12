@@ -23,3 +23,6 @@ Style/Documentation:
 Metrics/BlockLength:
   Exclude:
     - "lib/usuba/tasks.rb"
+
+Lint/UnusedMethodArgument:
+  AllowUnusedKeywordArguments: true

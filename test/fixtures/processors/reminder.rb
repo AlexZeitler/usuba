@@ -9,7 +9,7 @@ module Reminder
 
     def todos = self.class.todos.dup
 
-    def call(todo, event_store:) # rubocop:disable Lint/UnusedMethodArgument
+    def call(todo, event_store:)
       raise "cannot process #{todo}" if todo == "broken"
 
       self.class.done << todo
