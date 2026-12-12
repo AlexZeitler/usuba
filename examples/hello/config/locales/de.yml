@@ -4,3 +4,11 @@ de:
       sales/create_quote/command:
         customer:
           filled: "Bitte einen Kunden angeben"
+      identity/register/command:
+        email:
+          format: "Bitte eine gültige E-Mail-Adresse angeben"
+        password:
+          min_size: "Mindestens %{num} Zeichen"
+  identity:
+    register:
+      taken: "Diese E-Mail-Adresse ist bereits registriert"

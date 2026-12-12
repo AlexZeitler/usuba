@@ -1,0 +1,24 @@
+<h1><%= title %></h1>
+
+<form method="post" action="/identity/register">
+  <input type="hidden" name="authenticity_token" value="<%= csrf_token %>">
+
+  <div class="field">
+    <label for="email">E-Mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" value="<%= values[:email] %>"
+    <% if errors[:email] %>aria-invalid="true" aria-describedby="email-error"<% end %>>
+    <% if errors[:email] %><p id="email-error" class="error"><%= errors[:email] %></p><% end %>
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password"
+    autocomplete="new-password"
+    <% if errors[:password] %>aria-invalid="true" aria-describedby="password-error"<% end %>>
+    <% if errors[:password] %><p id="password-error" class="error"><%= errors[:password] %></p><% end %>
+  </div>
+
+  <button>Register</button>
+</form>
+
+<p><a href="/identity/sign-in">Already registered? Sign in</a></p>
