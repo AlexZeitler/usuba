@@ -40,6 +40,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "rack-protection", "~> 4.2"
   spec.add_dependency "rack-session", "~> 2.1"
   spec.add_dependency "ruby_event_store", "~> 3.3"
+  spec.add_dependency "ruby_event_store-browser", "~> 3.3"
   spec.add_dependency "warden", "~> 1.2"
   spec.add_dependency "zeitwerk", "~> 2.6"
 

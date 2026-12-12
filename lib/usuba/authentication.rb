@@ -32,4 +32,17 @@ module Usuba
 
     def warden = @env.fetch("warden")
   end
+
+  # Rack middleware that lets only signed-in users through to the wrapped app.
+  class RequireSignIn
+    def initialize(app)
+      @app = app
+    end
+
+    def call(env)
+      warden = env.fetch("warden") { raise MissingDependencyError, "RequireSignIn needs the Warden::Manager middleware" }
+      throw(:warden) unless warden.authenticated?
+      @app.call(env)
+    end
+  end
 end
