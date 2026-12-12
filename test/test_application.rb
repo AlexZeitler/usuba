@@ -61,6 +61,10 @@ class TestApplication < Minitest::Test
     ], paths
   end
 
+  def test_loads_dependencies_from_config
+    assert_equal "configured", Usuba::Application.new(root: ROOT).dependencies[:greeting]
+  end
+
   private
 
   def in_memory_event_store

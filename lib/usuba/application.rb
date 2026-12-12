@@ -16,10 +16,15 @@ module Usuba
       @env = env
     end
 
-    def build(**dependencies)
+    def build(**overrides)
       load_translations
-      dependencies[:event_store] ||= event_store
-      App.new(slices: File.join(@root, "contexts"), **dependencies)
+      configured = dependencies.merge(overrides)
+      configured[:event_store] ||= event_store
+      App.new(slices: File.join(@root, "contexts"), **configured)
+    end
+
+    def dependencies
+      @dependencies ||= load_dependencies
     end
 
     def event_store
@@ -39,6 +44,11 @@ module Usuba
     end
 
     private
+
+    def load_dependencies
+      path = File.join(@root, "config", "dependencies.rb")
+      File.exist?(path) ? TOPLEVEL_BINDING.eval(File.read(path), path, 1) : {}
+    end
 
     def load_translations
       I18n.load_path |= Dir[File.join(@root, "config", "locales", "*.yml")]

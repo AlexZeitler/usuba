@@ -12,3 +12,5 @@ de:
   identity:
     register:
       taken: "Diese E-Mail-Adresse ist bereits registriert"
+    sign_in:
+      failed: "E-Mail oder Passwort ist falsch"
