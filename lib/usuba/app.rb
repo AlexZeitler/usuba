@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "slice_loader"
+require_relative "injector"
 
 module Usuba
   # Rack entry point for a Usuba application.
@@ -12,6 +13,7 @@ module Usuba
       @projections = []
       @processors = []
       @dependencies = dependencies
+      @injector = Injector.new(dependencies)
       SliceLoader.load(slices).each { |slice| register_slice(slice) } if slices
     end
 
@@ -67,29 +69,20 @@ module Usuba
       endpoint = slice::Endpoint.new
       path = path_for(slice)
       ACTIONS.each do |action|
-        route(action.upcase, path, inject(endpoint.method(action))) if endpoint.respond_to?(action)
+        route(action.upcase, path, @injector.for_request(endpoint.method(action))) if endpoint.respond_to?(action)
       end
     end
 
     def register_projection(slice)
       projection = slice::Projection.new
-      handler = inject(projection.method(:call))
+      handler = @injector.for_handler(projection.method(:call))
       event_store.subscribe(handler, to: slice::Projection.subscribes_to)
       @projections << [projection, handler]
     end
 
     def register_processor(slice)
       processor = slice::Processor.new
-      @processors << [processor, inject(processor.method(:call))]
-    end
-
-    def inject(action)
-      names = action.parameters.filter_map { |type, name| name if type == :keyreq }
-      missing = names - @dependencies.keys
-      raise MissingDependencyError, "#{action.owner}##{action.name} requires #{missing.join(", ")}" if missing.any?
-
-      injected = @dependencies.slice(*names)
-      ->(input) { action.call(input, **injected) }
+      @processors << [processor, @injector.for_handler(processor.method(:call))]
     end
 
     def path_for(slice)

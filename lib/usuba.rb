@@ -10,6 +10,7 @@ require_relative "usuba/command"
 require_relative "usuba/rendering"
 require_relative "usuba/app"
 require_relative "usuba/application"
+require_relative "usuba/authentication"
 
 # Vertical slice web framework built on Rails components and Rails Event Store.
 module Usuba
