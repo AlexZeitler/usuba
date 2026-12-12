@@ -7,6 +7,12 @@ class TestAuthentication < Minitest::Test
   SLICES = File.expand_path("fixtures/authentication", __dir__)
   ALICE = Usuba::Principal.new(id: "u-1", email: "alice@example.com")
 
+  # Stands in for Warden's proxy so sign-in can be tested without a session cookie.
+  FakeWarden = Struct.new(:user) do
+    def set_user(user, _options = {}) = self.user = user
+    def logout = self.user = nil
+  end
+
   def test_optional_principal_is_nil_for_guests
     assert_equal "Hello guest", request("GET").body
   end
@@ -32,6 +38,31 @@ class TestAuthentication < Minitest::Test
 
     refute_empty response.body
     assert session.key?(:csrf)
+  end
+
+  def test_sign_in_sets_user_and_renews_session
+    warden = FakeWarden.new
+    env = { "warden" => warden, "rack.session.options" => {} }
+
+    Usuba::Authentication.new(env).sign_in(ALICE)
+
+    assert_equal ALICE, warden.user
+    assert env["rack.session.options"][:renew]
+  end
+
+  def test_sign_out_clears_user
+    warden = FakeWarden.new(ALICE)
+
+    Usuba::Authentication.new("warden" => warden).sign_out
+
+    assert_nil warden.user
+  end
+
+  def test_principal_survives_json_session_round_trip
+    serializer = Warden::SessionSerializer.new({})
+    stored = JSON.parse(JSON.generate(serializer.serialize(ALICE)))
+
+    assert_equal ALICE, serializer.deserialize(stored)
   end
 
   private
