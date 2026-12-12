@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
+require "rack/protection"
+
 module Usuba
   # Resolves the keyword dependencies that actions, projections and processors declare.
   class Injector
-    REQUEST_SCOPED = %i[principal authentication].freeze
+    REQUEST_SCOPED = %i[principal authentication csrf_token].freeze
 
     def initialize(dependencies)
       @dependencies = dependencies
@@ -37,8 +39,14 @@ module Usuba
     end
 
     def resolve(name, env, required)
-      return Authentication.new(env) if name == :authentication
+      case name
+      when :authentication then Authentication.new(env)
+      when :csrf_token then Rack::Protection::AuthenticityToken.token(session(env))
+      else principal(env, required)
+      end
+    end
 
+    def principal(env, required)
       principal = warden(env).user
       throw(:warden) if required && principal.nil?
       principal
@@ -46,6 +54,10 @@ module Usuba
 
     def warden(env)
       env.fetch("warden") { raise MissingDependencyError, "principal: requires the Warden::Manager middleware" }
+    end
+
+    def session(env)
+      env.fetch("rack.session") { raise MissingDependencyError, "csrf_token: requires a session middleware" }
     end
   end
 end

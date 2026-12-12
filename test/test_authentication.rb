@@ -26,6 +26,14 @@ class TestAuthentication < Minitest::Test
     assert_equal "Posted as u-1", request("POST", principal: ALICE).body
   end
 
+  def test_injects_csrf_token_stored_in_session
+    session = {}
+    response = Rack::MockRequest.new(Usuba::App.new(slices: SLICES)).put("/dashboard", "rack.session" => session)
+
+    refute_empty response.body
+    assert session.key?(:csrf)
+  end
+
   private
 
   def request(method, principal: nil)
