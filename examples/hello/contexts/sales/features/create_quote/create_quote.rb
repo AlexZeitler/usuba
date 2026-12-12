@@ -33,13 +33,13 @@ module Sales
     class Endpoint
       include Usuba::Rendering
 
-      def get(_env)
-        form
+      def get(_env, csrf_token:)
+        form(csrf_token:)
       end
 
-      def post(env, event_store:)
+      def post(env, event_store:, csrf_token:)
         result = Command.validate(Rack::Request.new(env).POST.merge("quote_id" => SecureRandom.uuid))
-        return form(status: 422, errors: result.errors, values: result.values) if result.failure?
+        return form(csrf_token:, status: 422, errors: result.errors, values: result.values) if result.failure?
 
         Handler.new.call(result.command, event_store:)
         [303, { "location" => "/sales/list-quotes" }, []]
@@ -47,8 +47,8 @@ module Sales
 
       private
 
-      def form(status: 200, errors: {}, values: {})
-        render(status:, title: "New quote", errors:, values:)
+      def form(csrf_token:, status: 200, errors: {}, values: {})
+        render(status:, title: "New quote", csrf_token:, errors:, values:)
       end
     end
   end

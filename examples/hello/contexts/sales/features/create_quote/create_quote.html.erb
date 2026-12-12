@@ -1,6 +1,7 @@
 <h1><%= title %></h1>
 
 <form method="post" action="/sales/create-quote">
+  <input type="hidden" name="authenticity_token" value="<%= csrf_token %>">
   <div class="field">
     <label for="customer">Customer</label>
     <input id="customer" name="customer" value="<%= values[:customer] %>"
