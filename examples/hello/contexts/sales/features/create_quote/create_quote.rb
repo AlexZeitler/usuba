@@ -33,11 +33,11 @@ module Sales
     class Endpoint
       include Usuba::Rendering
 
-      def get(_env, csrf_token:)
+      def get(_env, csrf_token:, principal:)
         form(csrf_token:)
       end
 
-      def post(env, event_store:, csrf_token:)
+      def post(env, event_store:, csrf_token:, principal:)
         result = Command.validate(Rack::Request.new(env).POST.merge("quote_id" => SecureRandom.uuid))
         return form(csrf_token:, status: 422, errors: result.errors, values: result.values) if result.failure?
 

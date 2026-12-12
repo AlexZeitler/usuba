@@ -18,7 +18,4 @@ use Warden::Manager do |manager|
   Usuba::Authentication.configure(manager, sign_in_path: "/identity/sign-in")
 end
 
-run Usuba.application(
-  root: __dir__,
-  hash_password: ->(password) { BCrypt::Password.create(password).to_s }
-)
+run Usuba.application(root: __dir__)

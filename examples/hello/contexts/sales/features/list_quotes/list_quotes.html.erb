@@ -1,3 +1,14 @@
+<% if principal %>
+  <form method="post" action="/identity/sign-out">
+    <input type="hidden" name="authenticity_token" value="<%= csrf_token %>">
+    Signed in as
+    <%= principal.email %>
+    <button>Sign out</button>
+  </form>
+<% else %>
+  <p><a href="/identity/sign-in">Sign in</a></p>
+<% end %>
+
 <h1><%= title %></h1>
 
 <ul>

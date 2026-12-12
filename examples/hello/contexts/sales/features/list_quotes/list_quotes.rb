@@ -24,8 +24,8 @@ module Sales
     class Endpoint
       include Usuba::Rendering
 
-      def get(_env)
-        render(title: "Quotes", quotes: Quote.order(:created_at))
+      def get(_env, csrf_token:, principal: nil)
+        render(title: "Quotes", quotes: Quote.order(:created_at), principal:, csrf_token:)
       end
     end
   end
