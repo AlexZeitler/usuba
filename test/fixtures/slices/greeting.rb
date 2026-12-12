@@ -3,7 +3,9 @@
 module Greeting
   # Responds with a greeting.
   class Endpoint
-    def get(_env)
+    include Usuba::Endpoint
+
+    get def greet(_env)
       [200, { "content-type" => "text/plain" }, ["Hello from a slice"]]
     end
   end

@@ -73,9 +73,15 @@ module Usuba
     def register_endpoint(slice)
       endpoint = slice::Endpoint.new
       path = path_for(slice)
-      ACTIONS.each do |action|
-        route(action.upcase, path, @injector.for_request(endpoint.method(action))) if endpoint.respond_to?(action)
+      actions_for(slice::Endpoint).each do |name, verb|
+        route(verb, path, @injector.for_request(endpoint.method(name)))
       end
+    end
+
+    def actions_for(endpoint_class)
+      return endpoint_class.actions if endpoint_class.respond_to?(:actions)
+
+      ACTIONS.filter_map { |action| [action.to_sym, action.upcase] if endpoint_class.method_defined?(action) }.to_h
     end
 
     def register_projection(slice)
