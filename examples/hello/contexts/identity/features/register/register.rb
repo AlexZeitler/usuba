@@ -26,11 +26,9 @@ module Identity
     # Claims the email address and records the user.
     class Handler
       def call(command, event_store:, hash_password:)
+        digest = hash_password.call(command.password)
         event_store.publish(
-          UserRegistered.new(
-            data: { user_id: command.user_id, email: command.email,
-                    password_digest: hash_password.call(command.password) }
-          ),
+          UserRegistered.new(data: { user_id: command.user_id, email: command.email, password_digest: digest }),
           stream_name: "IdentityEmail$#{command.email}",
           expected_version: :none
         )
@@ -39,13 +37,13 @@ module Identity
 
     # Shows and submits the registration form.
     class Endpoint
-      include Usuba::Rendering
+      include Usuba::Endpoint
 
-      def get(_env, csrf_token:)
+      get def register(_env, csrf_token:)
         form(csrf_token:)
       end
 
-      def post(env, event_store:, hash_password:, csrf_token:)
+      post def submit_register_form(env, event_store:, hash_password:, csrf_token:)
         result = Command.validate(Rack::Request.new(env).POST.merge("user_id" => SecureRandom.uuid))
         return invalid(result.errors, result.values, csrf_token:) if result.failure?
 

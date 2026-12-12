@@ -24,16 +24,16 @@ module Identity
 
     # Shows the sign-in form and signs users in.
     class Endpoint
-      include Usuba::Rendering
+      include Usuba::Endpoint
 
       # Checked when the email is unknown, so the response time does not reveal registered addresses.
       DUMMY_DIGEST = BCrypt::Password.create("not a real password")
 
-      def get(_env, csrf_token:)
+      get def sign_in(_env, csrf_token:)
         form(csrf_token:)
       end
 
-      def post(env, authentication:, csrf_token:)
+      post def submit_sign_in_form(env, authentication:, csrf_token:)
         params = Rack::Request.new(env).POST
         credential = Credential.find_by(email: params["email"].to_s.strip.downcase)
         return failed(params, csrf_token:) unless valid?(credential, params["password"].to_s)

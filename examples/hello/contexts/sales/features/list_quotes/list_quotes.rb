@@ -22,9 +22,9 @@ module Sales
 
     # Shows all quotes.
     class Endpoint
-      include Usuba::Rendering
+      include Usuba::Endpoint
 
-      def get(_env, csrf_token:, principal: nil)
+      get def list_quotes(_env, csrf_token:, principal: nil)
         render(title: "Quotes", quotes: Quote.order(:created_at), principal:, csrf_token:)
       end
     end

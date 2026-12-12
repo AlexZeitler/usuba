@@ -31,6 +31,12 @@ class TestSliceDiscovery < Minitest::Test
     assert defined?(Sales::CreateQuote::Endpoint)
   end
 
+  def test_rejects_endpoint_without_declared_actions
+    error = assert_raises(Usuba::NoActionsError) { client("undeclared") }
+
+    assert_includes error.message, "Legacy::Endpoint"
+  end
+
   private
 
   def client(dir)

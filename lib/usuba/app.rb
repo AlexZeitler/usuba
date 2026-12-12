@@ -6,8 +6,6 @@ require_relative "injector"
 module Usuba
   # Rack entry point for a Usuba application.
   class App
-    ACTIONS = %w[get post put patch delete].freeze
-
     def initialize(slices: nil, **dependencies)
       @routes = {}
       @projections = []
@@ -79,9 +77,10 @@ module Usuba
     end
 
     def actions_for(endpoint_class)
-      return endpoint_class.actions if endpoint_class.respond_to?(:actions)
+      actions = endpoint_class.respond_to?(:actions) ? endpoint_class.actions : {}
+      raise NoActionsError, "#{endpoint_class} declares no actions, e.g. `get def show(env)`" if actions.empty?
 
-      ACTIONS.filter_map { |action| [action.to_sym, action.upcase] if endpoint_class.method_defined?(action) }.to_h
+      actions
     end
 
     def register_projection(slice)

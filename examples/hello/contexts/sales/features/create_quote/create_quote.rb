@@ -31,13 +31,13 @@ module Sales
 
     # HTTP entry point of the slice.
     class Endpoint
-      include Usuba::Rendering
+      include Usuba::Endpoint
 
-      def get(_env, csrf_token:, principal:)
+      get def create_quote(_env, csrf_token:, principal:)
         form(csrf_token:)
       end
 
-      def post(env, event_store:, csrf_token:, principal:)
+      post def submit_create_quote_form(env, event_store:, csrf_token:, principal:)
         result = Command.validate(Rack::Request.new(env).POST.merge("quote_id" => SecureRandom.uuid))
         return form(csrf_token:, status: 422, errors: result.errors, values: result.values) if result.failure?
 

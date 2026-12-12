@@ -18,6 +18,7 @@ module Usuba
   class Error < StandardError; end
   class DuplicateRouteError < Error; end
   class MissingDependencyError < Error; end
+  class NoActionsError < Error; end
 
   def self.application(root:, **dependencies)
     Application.new(root:).build(**dependencies)
