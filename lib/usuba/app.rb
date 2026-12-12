@@ -46,6 +46,11 @@ module Usuba
       end
     end
 
+    def event_store_browser
+      require "ruby_event_store/browser/app"
+      RubyEventStore::Browser::App.for(event_store_locator: -> { event_store })
+    end
+
     private
 
     def event_store
