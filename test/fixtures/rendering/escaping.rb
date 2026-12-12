@@ -3,13 +3,13 @@
 module Escaping
   # Echoes the name query parameter into its view.
   class Endpoint
-    include Usuba::Rendering
+    include Usuba::Endpoint
 
-    def get(env)
+    get def echo_name(env)
       render(name: Rack::Request.new(env).params["name"])
     end
 
-    def post(_env)
+    post def show_invalid(_env)
       render(status: 422, name: "invalid")
     end
   end

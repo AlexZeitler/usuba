@@ -4,9 +4,9 @@ module Sales
   module CreateQuote
     # Shows the form for a new quote.
     class Endpoint
-      include Usuba::Rendering
+      include Usuba::Endpoint
 
-      def get(_env)
+      get def new_quote(_env)
         render(title: "New quote")
       end
     end
