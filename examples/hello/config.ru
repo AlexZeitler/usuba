@@ -18,4 +18,13 @@ use Warden::Manager do |manager|
   Usuba::Authentication.configure(manager, sign_in_path: "/identity/sign-in")
 end
 
-run Usuba.application(root: __dir__)
+app = Usuba.application(root: __dir__)
+
+map "/res" do
+  use Usuba::RequireSignIn
+  run app.event_store_browser
+end
+
+map "/" do
+  run app
+end
